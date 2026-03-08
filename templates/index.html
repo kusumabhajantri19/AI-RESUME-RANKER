@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Ranker</title>
+  <style>
+    :root {
+      --bg-light: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      --text-light: #333;
+      --card-light: #fff;
+      --bg-dark: linear-gradient(135deg, #1e1e1e, #2e2e2e);
+      --text-dark: #eee;
+      --card-dark: #2b2b2b;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      margin: 0;
+      padding: 0;
+      transition: all 0.5s ease;
+    }
+
+    [data-theme="dark"] body {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      background-color: #4a90e2;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 20px;
+      top: 18px;
+      background: white;
+      border: none;
+      border-radius: 20px;
+      width: 45px;
+      height: 25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 5px;
+    }
+
+    .toggle-ball {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #4a90e2;
+      transition: transform 0.3s ease;
+    }
+
+    [data-theme="dark"] .toggle-ball {
+      transform: translateX(20px);
+      background-color: #ffd700;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: var(--card-light);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: all 0.5s ease;
+    }
+
+    [data-theme="dark"] .container {
+      background: var(--card-dark);
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    textarea, input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      background-color: inherit;
+      color: inherit;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background-color: #357abd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    AI Resume Ranker
+    <button class="toggle-btn" id="themeToggle">
+      <div class="toggle-ball"></div>
+    </button>
+  </header>
+
+  <div class="container">
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+      <label><strong>Job Description (2–3 lines):</strong></label>
+      <textarea name="job_description" rows="4" placeholder="Example: Looking for Python Developer with Flask and AI/ML experience." required></textarea>
+
+      <label><strong>Upload Resumes (PDF):</strong></label>
+      <input type="file" name="resumes" multiple accept=".pdf" required />
+
+      <button type="submit">Analyze Resumes 🚀</button>
+    </form>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      root.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
