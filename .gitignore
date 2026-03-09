@@ -1,7 +1,16 @@
-
+# Environment
 .env
-uploads/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
-venv/
+
+# Logs
 *.log
+
+# Sample/output files
+outputs/
+reports/
+uploads/
+*.zip
