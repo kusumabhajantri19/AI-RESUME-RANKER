@@ -1,3 +1,4 @@
+
 # Environment
 .env
 venv/
@@ -9,9 +10,13 @@ __pycache__/
 # Logs
 *.log
 
-# Sample/output files
+# Generated/sample files
 outputs/
 reports/
 uploads/
 *.zip
 *.pdf
+
+# System files (optional)
+.DS_Store
+Thumbs.db
